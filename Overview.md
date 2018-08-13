@@ -1,6 +1,6 @@
 # Description
 
-Simon is a simple game that requires the player to remember and repeat and increasingly long series of commands. Often these commands are similar and repetitive. This project is intended to examine the psychology behind its mechanics and the break the game’s design into pieces identifying why components were and weren’t included.
+Simon is a simple game that requires the player to remember and repeat and increasingly long series of commands. Often these commands are similar and repetitive. This project is intended to examine the mechanics and to break the game’s design into pieces identifying why components were and weren’t included.
 
 # Contents
 
