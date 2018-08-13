@@ -29,9 +29,9 @@ By using an arbitrary unit measurement and formatting all of the interface eleme
 | --- | --- | --- | --- | --- | --- |
 | Play Button | 4 | 3 | 3 | 1 | |
 | New Game Button | 1 | 3 | 1 | 1 | |
-| Score Title | 1 | 3 | 1 | 0 | Will require experimentation with font choice |
-| Score Display | 1 | 0 | 1 | 0 | Dynamic property. Width will increase as score increases. |
-| Title | 1 | 0 | 0 | 0 | The entire top row of the window is available for the title. It just needs to fit.  |
+| Score Title | 1 | 3 | 1 | x | Will require experimentation with font choice |
+| Score Display | 1 | x | 1 | x | Dynamic property. Width will increase as score increases. |
+| Title | 1 | x | x | x | The entire top row of the window is available for the title. It just needs to fit.  |
 
 Using this table coupled with the sketch two basic conclusions can be found regarding the basic design of the GUI:
 
