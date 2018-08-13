@@ -4,7 +4,7 @@ This version was created using Python 3.7. The full code can be found here: [Ful
 
 # Flowchart
 
-![Simon V0 Flowchart](https://github.com/nlading/simon/blob/master/imgs/SimonV0Flowchart.png)
+![Simon V0 Flowchart](https://github.com/nlading/simon/blob/master/imgs/SimonV0Flowchart.jpg)
 
 # Breakdown
 
