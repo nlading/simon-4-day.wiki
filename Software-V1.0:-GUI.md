@@ -7,7 +7,7 @@
   - Audio: Unique tone for each button
   - Interactive: Make buttons clickable
 - ~~Identify a design pattern to grow from and adapt existing code to that pattern~~
-  - I am going to ignore this for now as it adds unnecessary complexity for the early designs.
+  - Adds unnecessary complexity for the early designs.
 
 # Flowchart
 
@@ -19,13 +19,19 @@ The graphical user interface (GUI) for this project was created using the pygame
 
 The drawing below is my design for the GUI for Simon. To the right of the drawing are notes for the sizing of each element. In the sketch, the term 'unit' is used as a measuring component. These notes are repeated in text beneath the image. When designing this interface, the largest obstacles are often planning for multiple screen sizes and resolutions. The code fix for this problem is discussed in more detail in the code breakdown but the arbitrary 'unit' measurement is the key to solving the scaling issues and is a common practice among web developers to allow browser windows to be resized without the web page losing any important information. 
 
-[](https://www.notion.so/5824bc1ac6954b3d8fc4ef35d88421dd#9ebcef095e8e402fb7b79967eef282b3)
+![GUI Sketch](https://github.com/nlading/simon/blob/master/imgs/GUISketch.png)
 
 By using an arbitrary unit measurement and formatting all of the interface elements using that unit, sizes and positions then become a fraction of the size of the container they are in. In this case, the container is the full interface window. The sizes of each element can be seen in the following table. By adding the widths of each element results in the width of the full window. The same practice can be done for the height. The sizes have been changed to achieve the final result. The values in the table are shown in this documentation to remain consistent with the initial sketch. 
 
 - Note: Clearance in this case is used to define the space around a given interface element on all sides. Thus, an element with a width of 3 units and a clearance of 1 unit would then have a total width of 5 units. In this design, no element with a positive clearance value should enter the clearance area of another.
 
-[Element Sizes [units]](https://www.notion.so/87103bf7a56b4c288feca5b1d803400a)
+| Interface Element | Quantity | Width [Units] | Height [Units] | Clearance [Units] | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Play Button | 4 | 3 | 3 | 1 | |
+| New Game Button | 1 | 3 | 1 | 1 | |
+| Score Title | 1 | 3 | 1 | 0 | Will require experimentation with font choice |
+| Score Display | 1 | 0 | 1 | 0 | Dynamic property. Width will increase as score increases. |
+| Title | 1 | 0 | 0 | 0 | The entire top row of the window is available for the title. It just needs to fit.  |
 
 Using this table coupled with the sketch two basic conclusions can be found regarding the basic design of the GUI:
 
@@ -54,7 +60,7 @@ In the above gridded image it can be seen that the final right column of squares
 
 The code for creating this static interface using pygame can be found here: 
 
-[GUI Code](https://www.notion.so/b1438c33532d4dfc843a36140ac16399)
+[GUI Code](https://github.com/nlading/simon/blob/master/staticGUI.py)
 
 ### A Quick Aside
 
@@ -74,4 +80,4 @@ The code for creating a scalable grid in pygame, and the tool used to arrange th
     # Coordinates of the rectangle: 
     # [x, y, width, height] = [width_unit*2, height_unit*4, width_unit*3, height_unit*3]
 
-[](https://www.notion.so/5824bc1ac6954b3d8fc4ef35d88421dd#695671bbef52424596c35d71d040a77f)
+![Basic Grid](https://github.com/nlading/simon/blob/master/imgs/basicGrid.png)
