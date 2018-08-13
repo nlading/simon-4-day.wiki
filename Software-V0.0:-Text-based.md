@@ -4,7 +4,7 @@
 
 # Flowchart
 
-
+![Simon V0 Flowchart](https://github.com/nlading/simon/blob/master/imgs/SimonV0Flowchart.png)
 
 # Breakdown
 
