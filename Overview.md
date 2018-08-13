@@ -18,17 +18,17 @@ All of the games were designed with similar game mechanics. Four buttons, paired
 
 # Design Goals
 
-The goal of this project is to explore what design aspects create the game Simon and gain a better understanding why they were used. To do this, I will create versions of Simon in both software and hardware to evaluate the entire design process, excluding fabrication and production of course. By creating the game in software I can create multiple versions of the game, with multiple design choices that may be difficult to replicate in hardware. By creating the game in hardware I can explore the designs of portability and ergonomics that created the large amount of interest in the game in the first place. In the end, I will produce a functioning hardware implementation of Simon. Whether it will have a nice case and polished decals remains to be seen.
+The goal of this project is to explore what design aspects create the game Simon and gain a better understanding why they were used. To do this, I will create versions of Simon in both software and hardware to evaluate the entire design process. By creating the game in software I can create multiple versions of the game, with multiple design choices that may be difficult to replicate in hardware. By creating the game in hardware I can explore the designs of portability and ergonomics that created the large amount of interest in the game in the first place. In the end, I will produce a functioning hardware implementation of Simon. 
 
 # Design Requirements
 
 The design requirements for a basic implementation are as follows:
 
-1. The user must be able to interact with buttons. Each button must be a unique color from the rest
-2. Each button must have a unique tone played when the button selected by both the computer and the player
+1. The user must be able to interact with buttons. Each button must be a unique color from the rest.
+2. Each button must have a unique tone played when the button selected by both the computer and the player.
 3. The computer must be able to begin a game with a single sequence item, every time. 
-4. The computer must recognize when the player has successfully recreated the sequence and end the game once the player has entered a single incorrect entry or after a certain period of player inactivity
-5. The game must be able to communicate significant events to the player: when a game has begun, when a player has lost the game, what the high score is
+4. The computer must recognize when the player has successfully recreated the sequence and end the game once the player has entered a single incorrect entry or after a certain period of player inactivity.
+5. The game must be able to communicate significant events to the player: when a game has begun, when a player has lost the game, what the high score is.
 
 # References
 
