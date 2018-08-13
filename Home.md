@@ -1,18 +1,12 @@
 # Description
 
----
-
 Simon is a simple game that requires the player to remember and repeat and increasingly long series of commands. Often these commands are similar and repetitive. This project is intended to examine the psychology behind its mechanics and the break the game’s design into pieces identifying why components were and weren’t included.
 
 # Contents
 
----
-
 [Milestones](https://www.notion.so/4171e57f938340cdb469bc08d5ff090f)
 
 # Background & Research
-
----
 
 Memory games have likely been around since man first achieved the virtue of free time. The first iteration of an interactive product following the rules of Simon was released in 1974 by Atari, in the form of a stand-up, cabinet game called “Touch-Me”. Gameplay consisted of the same core features of Milton-Bradley's version of Simon you can buy today. A user is presented with four buttons they can press when playing. During a game, the computer devises an ever increasing sequence of button presses that the user must remember and repeat to continue playing. 
 
@@ -36,13 +30,9 @@ All of the games were designed with similar game mechanics. Four buttons, paired
 
 # Design Goals
 
----
-
 The goal of this project is to explore what design aspects create the game Simon and gain a better understanding why they were used. To do this, I will create versions of Simon in both software and hardware to evaluate the entire design process, excluding fabrication and production of course. By creating the game in software I can create multiple versions of the game, with multiple design choices that may be difficult to replicate in hardware. By creating the game in hardware I can explore the designs of portability and ergonomics that created the large amount of interest in the game in the first place. In the end, I will produce a functioning hardware implementation of Simon. Whether it will have a nice case and polished decals remains to be seen.
 
 # Design Requirements
-
----
 
 The design requirements for a basic implementation are as follows:
 
@@ -51,13 +41,3 @@ The design requirements for a basic implementation are as follows:
 3. The computer must be able to begin a game with a single sequence item, every time. 
 4. The computer must recognize when the player has successfully recreated the sequence and end the game once the player has entered a single incorrect entry or after a certain period of player inactivity
 5. The game must be able to communicate significant events to the player: when a game has begun, when a player has lost the game, what the high score is
-
-# Design Repo
-
----
-
-[Software V0.0](https://www.notion.so/1bd512dd26db41ab9263eacb82941282)
-
-[Software V1.0](https://www.notion.so/5824bc1ac6954b3d8fc4ef35d88421dd)
-
-[Hardware 1 - Arduino](https://www.notion.so/4013bfd5b5a346aab42b084d06a15148)
