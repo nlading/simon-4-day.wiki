@@ -2,4 +2,5 @@
 1. [Overview](https://github.com/nlading/simon/wiki/Overview)
     * [Milestones](https://github.com/nlading/simon/wiki/Milestones)
 2. [Software Version 0.0: Text-based](https://github.com/nlading/simon/wiki/Software-V0.0:-Text-based)
+3. [Software Version 1.0: GUI](https://github.com/nlading/simon/wiki/Software-V1.0:-GUI)
 * [Original 4-Day Challenge](https://github.com/nlading/simon/wiki/Original-4-Day-Challenge)
