@@ -1,4 +1,0 @@
-The following wiki describes a project examining the design aspects of the 1978 handheld game Simon. This project started out as a four-day personal challenge from August 9-August 12, 2018. The goal of this challenge was to help improve my insight to the beginning stages of product design and producing a minimum viable product. 
-
-At the outset, my goal was to have a functioning piece of hardware that replicated the mechanics of a basic Simon game. Growing from a basic, text-based version, all the way to a pure analog design. I didn't quite reach that goal, and in time I intend to complete the project. This wiki will be updated as the project progresses further, however the original 4-day challenge documentation will remain and can be found in the sidebar under the title "Original 4-Day Challenge". 
-
