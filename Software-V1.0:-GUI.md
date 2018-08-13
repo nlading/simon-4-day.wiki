@@ -58,9 +58,7 @@ The interface with a grid applied to display the defined arbitrary units can be 
 
 In the above gridded image it can be seen that the final right column of squares is actually wider than the others. This is likely due to rounding done when defining the window width since it is based off the width of the computer monitor used when the window was created. This is rare and the grid does scale with window size. 
 
-The code for creating this static interface using pygame can be found here: 
-
-[GUI Code](https://github.com/nlading/simon/blob/master/staticGUI.py)
+The code for creating this static interface using pygame can be found here: [GUI Code](https://github.com/nlading/simon/blob/master/staticGUI.py)
 
 ### A Quick Aside
 
