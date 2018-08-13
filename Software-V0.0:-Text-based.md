@@ -1,6 +1,10 @@
 # Full Code
 
+[Full Code GitHub Page](https://github.com/nlading/simon/blob/master/SimonV0_0.py)
+
 # Flowchart
+
+
 
 # Breakdown
 
