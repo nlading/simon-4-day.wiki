@@ -182,3 +182,39 @@ As mentioned previously, the high score is stored in score.txt as a series of co
     	prompt_start()
 
 `restart` is in charge of re-initiating the program to its startup state. In this case, the only process that entails is clearing `solution` to an empty list, and calling `prompt_start` to ask the player if they would like to play again.
+
+## Review & Discussion
+
+By starting with a text-based version I was able to work out the basic structure of interaction between player and computer. The fundamental questions of "what makes this a game" can be examined and since the interface is minimal, the majority of the code is for the game which makes it quite easy to experiment with the flow of execution. 
+
+The most important component to how the game works is how the game communicates with the player. If the player can't understand what they are supposed to do or simply can't comprehend what the game is telling them to do, it'd be difficult to even classify the game as a game at all. During the design phase, little consideration was given to user experience. I assumed an opening introduction and a presentation of a single command at a time would be enough for a player to run with. However, this assumption ignores the significant disconnect between the rate at which computers process information and the rate at which humans process information. Just because when the game prints 50 blank lines to hide the previous command the text technically "scrolls" up one line at a time, it does not mean that the human playing the game can perceive it.
+
+My choice to improve communication can be seen elaborated upon in Phase 2 of The Game. Without the growing line of hyphens, the player would have no way to realize whether a command sequence was "right, left, up" or "right, right, left, up" or "right, right, right, left, up, up" etc. A simple timer ensuring a command persists for a set amount of time cannot prevent this miscommunication, since the player does not know what the timing is when they play and asking them to learn would immediately cause them to lose interest in playing. A player needs a visual or physical queue to recognize a change in state. 
+
+My assumption in designing the command presentation interaction is that the user will recognize the line is growing and make a mental connection to that of a loading status bar and that a full bar means "finished" and a short bar means "not finished". The transition then from "finished" to "not finished", equivalently the transition from one command to the next, should be enough of a clue to recognize a change of significance. 
+
+## Discussion of Future Versions & Existing Issues
+
+* Another user experience design that ought to be changed is how the player enters their guesses. In this implementation, it requires the player to enter a letter from the command which when I was testing the game meant the player's "controls" were the keyboard keys 'r', 'l', 'u', 'd'. That's a lot of key travel and it's almost a requirement for the player to check their keyboard at each press to ensure they don't accidentally hit an incorrect key. It's not natural. An alternative would be to use WASD key commands. This is a common input arrangement for PC video games, requires only one hand to play, and is a natural way to rest one's hands.
+
+* A game aspect present in commercial implementations of Simon is a timer tracking the time a player has to input their selection. For example, the user only gets a certain amount of time to enter their sequence. Each round, this time gets shorter which requires the player to not just recall a sequence of actions but to recall an increasingly long sequence of actions in an increasingly short amount of time. This game mechanic was left out of this implementation because I did not feel that it was a crucial aspect to the game design.
+
+* **Code Issue #1** 
+
+The code below:
+
+    if userin.lower() in solution[index]:
+
+needs to be updated to accept the proper mapping. Right now it can accept any letter in the instruction word. For example, if the solution is 
+
+> *right, down, left, left, left, right, up*
+
+The response could be "t, d, t, t, t, t, u" eliminating the need for distinction between commands that share letters.
+
+* **Code Issue #2**
+
+The speed at which the program reads from and writes to score.txt is dependent on player performance. Sure, writing to a text document is very fast in general and likely will not exceed the 3 second sleep time that is also included in the program, but nonetheless, the speed of writing a list of comma-separated commands scales much more quickly than writing an integer representation of the score. 
+
+In addition to saving time, using the integer representation opens the possibility of creating a history of previous games. The .txt file could be formatted as `playername: score` and then the comparison could be between values in a dictionary which would only require a single conversion from string-type to dict-type whereas saving the histories of each game would require conversion of string-type to list-type for each saved entry. 
+
+In summary, while it might not produce huge time saving results in the reading and writing of a single score, the integer representation will simply and speed up comparisons between saved scores.
