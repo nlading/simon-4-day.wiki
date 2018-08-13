@@ -8,7 +8,7 @@ This version was created using Python 3.7. The full code can be found here: [Ful
 
 # Breakdown
 
-## Pre-Game
+## Initialization
 
 Version 0.0 begins by defining a file location to store the high score solution and defining the current high score. 
 
