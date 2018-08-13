@@ -1,5 +1,7 @@
 # Full Code
 
+This version was created using Python 3.7. The full code can be found below:
+
 [Full Code GitHub Page](https://github.com/nlading/simon/blob/master/SimonV0_0.py)
 
 # Flowchart
