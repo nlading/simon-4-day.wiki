@@ -22,7 +22,6 @@ The following is a roadmap for development of the Deconstructing Simon project. 
 
 ## Part 3 - Hardware - 
 
-1. Basic hardware implementation
   - [x] Design specification (8/11/2018)
   - [x] Solderless prototype (8/12/2018)
   - [ ] Schematic and pcb design files / drawing
