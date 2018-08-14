@@ -83,7 +83,7 @@ This process repeats in perpetuity until the user enters an incorrect command.
     	index = randint(0, len(options)-1)
     	solution.append(options[index])
 
-I chose to use the variable `solution` as a global variable to reduce the need to pass it from method to method and because the only times it is written to are 
+The variable `solution` is a global variable to reduce the need to pass it from method to method and because the only times it is written to are 
 
 1. Before the game begins, after initial start up
 2. When an action is appended to the list
@@ -129,7 +129,7 @@ The presentation of a single command and the first tenth of a second in which th
     up
 
 
-**Phases 3, 4**, and the command to continue playing are performed in the following code block:
+**Phases 3, 4**, and the command to continue playing are all performed in the following code block:
 
     for index, item in enumerate(solution):
     		userin = input(">>")    # Wait for user input
@@ -147,7 +147,7 @@ The presentation of a single command and the first tenth of a second in which th
     	sleep(1)
     	play_game()
 
-The `for` loop tracks the position in the solution the player is currently guessing with the `index` variable. If the user's guess is correct, but the guess is not the final command in the solution, the `for` loop continues its execution. If the user's guess is the final command in the solution, the `for` loop exists, the user is presented with a "*Correct!"* message, and a the program goes back to phase 1 by calling `play_game()`. If the user's guess is incorrect, the program performs its end game procedure, and `return` is called to exit the `play_game` method. 
+The `for` loop tracks the position in the solution the player is currently guessing with the `index` variable. If the user's guess is correct, but the guess is not the final command in the solution, the `for` loop continues its execution. If the user's guess is the final command in the solution, the `for` loop exists, the user is presented with a *"Correct!"* message, and a the program goes back to phase 1 by calling `play_game()`. If the user's guess is incorrect, the program performs its end game procedure, and `return` is called to exit the `play_game` method. 
 
 ## End Game
 
@@ -168,7 +168,7 @@ When a user enters an incorrect command at any point within the solution sequenc
     		openfile.write(data)
     		openfile.close()
 
-As mentioned previously, the high score is stored in score.txt as a series of comma separated strings. When read, the program separates these strings into a list and determines the high score by the length of the list. This high score saving format is an artifact of early development to ensure the program was scoring correctly and a change to this design is discussed in the design notes. 
+As mentioned previously, the high score is stored in score.txt as a series of comma separated strings. When read, the program separates these strings into a list and determines the high score by the length of the list. This high score saving format is an artifact of early development to ensure the program was scoring correctly and a change to this design is discussed in the design notes at the end of this section. 
 
 `check_high_score` returns to the `play_game` method, where the final phase of end game is performed. The program waits for 3 seconds to allow the user to see the game's results, and then the method `restart()` is called:
 
