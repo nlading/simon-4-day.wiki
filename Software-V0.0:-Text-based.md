@@ -22,7 +22,7 @@ Version 0.0 begins by defining a file location to store the high score solution 
     	f = open(HighScoreFileName, 'w')
     	f.close()
 
-The string read from score.txt is converted to a list of commands from the comma separated text format. The length of the created list is then the existing high score. If no score.txt is found, a file is created and the high score is defined as an empty list and thus the current high score is zero.
+The string read from score.txt is converted to a list of commands stored in a comma-separated text format. The length of the created list is then the existing high score. If no score.txt is found, a file is created and the high score is defined as an empty list and thus the current high score is zero.
 
 After the high score is defined, status and operational variables are defined.
 
