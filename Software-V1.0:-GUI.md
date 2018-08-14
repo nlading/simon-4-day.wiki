@@ -111,3 +111,34 @@ Before the interface elements are arranged, the rate of refresh is defined. The 
     # Timing variables
     clock_ticks = 10
     on_limit = int(clock_ticks/3)
+
+Once the window's attributes are calculated and defined, the elements within the window can be defined. This section only defined the elements as objects in the program. The actual drawing of the elements onto the window is performed in the `refresh_gui()` method. Pygame defines any quadrangle as a rectangle that can then be scaled and adjusted using the library's flexible class definitions, more information about this flexibility can be found in the pygame documentation. For use in this project, rectangles are placed by defining their top-left point in the window and then defining their width and height. For example, `rect1` has its top-left point placed at `width_unit*2` units from the far left of the window and `height_unit*5` units from the top of the window. The `rect1` object is then defined as `width_unit*3` units wide and `height_unit*3` units tall. 
+
+The variables `smallText` and `largeText` define two font styles used in the GUI. `largeText` will be used for the title, and `smallText` will be used for all other text. With these fonts defined, the program then creates the actual GUI text element objects are rendered using the defined fonts.
+
+    # Define rectangles play
+    rect1 = pygame.Rect([width_unit * 2, height_unit * 5, width_unit * 3, height_unit * 3])
+    rect2 = pygame.Rect([width_unit * 7, height_unit * 5, width_unit * 3, height_unit * 3])
+    rect3 = pygame.Rect([width_unit * 12, height_unit * 5, width_unit * 3, height_unit * 3])
+    rect4 = pygame.Rect([width_unit * 17, height_unit * 5, width_unit * 3, height_unit * 3])
+    # New Game Button Attributes
+    rectng = pygame.Rect([width_unit * 5, height_unit * 9, width_unit * 5, height_unit * 2])
+    smallText = pygame.font.Font("freesansbold.ttf", 20)
+    largeText = pygame.font.Font("freesansbold.ttf", 100)
+    
+    # Text objects
+    title = largeText.render('SIMON', True, black)
+    score_label = smallText.render('SCORE:', True, black)
+    score_display = smallText.render('0', True, black)
+
+The final variable definitions are for the audible tones played when buttons are ignited or 'pressed'. As mentioned previously, pygame allows for midi objects to be created. The first three commands are standard `pygame.midi` commands. The final four note definitions define the midi address that corresponds to a specific frequency the `pygame.midi` module will generate. These values were chosen through experimentation and settled on by the programmer's personal choice as being "different enough to be distinct but similar enough to not be grating". 
+
+    # Audio Objects
+    pygame.midi.init()
+    player = pygame.midi.Output(0)
+    player.set_instrument(87)  # 87 = Lead 7 (fifths)
+    
+    red_note = 55    # 196.00 Hz
+    yellow_note = 60 # 261.63 Hz (C4, Middle C)
+    blue_note = 65   # 349.23 Hz
+    green_note = 70  # 466.16 Hz
