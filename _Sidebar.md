@@ -5,4 +5,5 @@
 3. [Software Version 1.0: Contents](https://github.com/nlading/simon/wiki/Software-V1.0:-Contents)
     * [Design Goals and GUI Design](https://github.com/nlading/simon/wiki/Softer-V1.0-Part-I:-Design-Goals-and-GUI-Design)
     * [Variable Definitions Breakdown](https://github.com/nlading/simon/wiki/Part-2:-Variable-Definitions-Breakdown)
+    * [GameLogic Class Breakdown](https://github.com/nlading/simon/wiki/Part-3:-Class-Definitions-Breakdown-1)
 * [Original 4-Day Challenge](https://github.com/nlading/simon/wiki/Original-4-Day-Challenge)
