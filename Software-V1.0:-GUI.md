@@ -217,23 +217,25 @@ It will be discussed later that the button objects have their own timers to dete
 1. By not using a `for` or `while` loop, the method must only process two `if-else` statements and perform a short list of commands that only perform length calculations and list indexing operations. Two operations that scale well and operate efficiently in Python. 
 2. The method can easily track the time GUI elements remain active by adhering to a universal timing standard. Since the timing of GUI interactions is based on `clock_ticks` , the `display_timer` can update each time `display_solution` is called, as opposed to tracking milliseconds or real time-passed.
 
+```
     def display_solution(self):
-    	"""
-    	Presents the solution to the player. Self.display_timer ensures only one presented object is active at a time.
-    	:return:
-    	"""
-    	if not self.current_display:
-    	    current = len(self.display_history)
-    		self.solution[current].ignite()
-    		self.display_history.append(self.solution[current])
-    		self.current_display = self.solution[current]
-    	elif self.display_timer > self.display_timer_length:
-    		if not self.current_display.get_state():
-    			self.display_timer = 0
-    			self.current_display = None
-    	else:
-    		self.display_timer += 1
-    	if self.solution and len(self.solution) == len(self.display_history):
-    		self.display_timer = 0
-    		self.current_state = self.player_turn
-    		self.display_history = []
+	"""
+	Presents the solution to the player. Self.display_timer ensures only one presented object is active at a time.
+	:return:
+	"""
+	if not self.current_display:
+		current = len(self.display_history)
+		self.solution[current].ignite()
+		self.display_history.append(self.solution[current])
+		self.current_display = self.solution[current]
+	elif self.display_timer > self.display_timer_length:
+		if not self.current_display.get_state():
+			self.display_timer = 0
+			self.current_display = None
+	else:
+		self.display_timer += 1
+	if self.solution and len(self.solution) == len(self.display_history):
+		self.display_timer = 0
+		self.current_state = self.player_turn
+		self.display_history = []
+```
