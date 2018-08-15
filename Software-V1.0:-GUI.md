@@ -239,3 +239,50 @@ It will be discussed later that the button objects have their own timers to dete
 		self.current_state = self.player_turn
 		self.display_history = []
 ```
+
+When the player takes their turn, they must repeat the sequence of actions they saw in the proper order to continue playing. This is when the players get to press the buttons and play the game. When the GUI determines that a button has been pressed, the button object that was pressed is placed into the `user_input_q` for further processing here in `player_turn`. `Player_turn` then pops the object out of the queue and compares it to `solution` and `display_history` to check if the player's choice is correct. If so, the button object is appended to `display_history`. If the player is not correct, the game calls `game_over()` directly, where `current_state` is changed to `idle`, preventing any possibility of repeating `player_turn` after a player has lost. Finally, if the player has guessed all actions in `solution`, the game resets the display status variables, sets `current_state` to `round_over` and increments the score. 
+
+    def player_turn(self):
+    	"""
+    	Processes the player's input. 3 states.
+    	:return:
+    	"""
+    	if not self.user_input_q.empty():
+    		check = self.user_input_q.get()
+    		if check == self.solution[len(self.display_history)]:
+    			# State 1: User has guessed correctly but has not guessed the entire sequence
+    			self.display_history.append(check)
+    		else:
+    			# State 2: Player has guessed incorrectly. Game over.
+    			self.game_over()
+    		if len(self.display_history) == len(self.solution):
+    			# State 3: Player has guessed the entire sequence correctly. Round over. Computer's turn.
+    			self.display_timer = 0
+    			self.display_history = []
+    			self.current_state = self.round_over
+    			self.score += 1
+
+Finally, `check_high_score` is almost identical to the method in version 0.0. The only caveat is that it has been adapted to store the high score as an integer instead of a list of comma-separated strings.
+
+    def check_high_score(self):
+    	"""
+    	Checks to see if current score is the new high score. If so, overwrites existing score document.
+    	:return:
+    	"""
+    	HighScoreFileName = "score.txt"
+    	try:
+    		openfile = open(HighScoreFileName, 'r')
+    		high_score = openfile.read()
+    		openfile.close()
+    	except FileNotFoundError:
+    		high_score = []
+    		f = open(HighScoreFileName, 'w')
+    		f.write('0')
+    		f.close()
+    	if str(self.score) > str(high_score):
+    		self.message = "New High Score!!"
+    		openfile = open(HighScoreFileName, 'w')
+    		openfile.write(str(self.score))
+    		openfile.close()
+
+The remaining methods `idle`, `round_over`, and `game_over` were not discussed in this text due to their simplicity. They have been commented in the raw code to sufficiently describe their behavior.
