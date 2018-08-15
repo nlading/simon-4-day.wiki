@@ -2,6 +2,6 @@
 1. [Overview](https://github.com/nlading/simon/wiki/Overview)
     * [Milestones](https://github.com/nlading/simon/wiki/Milestones)
 2. [Software Version 0.0: Text-based](https://github.com/nlading/simon/wiki/Software-V0.0:-Text-based)
-3. [Software Version 1.0: Contents](https://github.com/nlading/simon/wiki/Software-V1.0:-GUI)
+3. [Software Version 1.0: Contents](https://github.com/nlading/simon/wiki/Software-V1.0:-Contents)
     * [Part 1: Design Goals and GUI Design](https://github.com/nlading/simon/wiki/Softer-V1.0-Part-I:-Design-Goals-and-GUI-Design)
 * [Original 4-Day Challenge](https://github.com/nlading/simon/wiki/Original-4-Day-Challenge)
