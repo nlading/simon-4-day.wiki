@@ -1,3 +1,7 @@
+Due to its length, the breakdown of Version 1.0 has been broken into multiple, more easily digestible pages. Please use the side bar or the links at the bottom of each page to navigate through this portion of the project.
+
+---
+
 # Design Goals
 
 - [x]  Correct code issues 1 and 2 from V0.0
