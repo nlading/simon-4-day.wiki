@@ -79,3 +79,5 @@ The code for creating a scalable grid in pygame, and the tool used to arrange th
     # [x, y, width, height] = [width_unit*2, height_unit*4, width_unit*3, height_unit*3]
 
 ![Basic Grid](https://github.com/nlading/simon/blob/master/imgs/basicGrid.png)
+
+Click the link to continue reading> [Part 2: Variable Definitions Breakdown](https://github.com/nlading/simon/wiki/Part-2:-Variable-Definitions-Breakdown)
