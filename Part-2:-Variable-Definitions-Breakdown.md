@@ -58,3 +58,5 @@ The final variable definitions are for the audible tones played when buttons are
     yellow_note = 60 # 261.63 Hz (C4, Middle C)
     blue_note = 65   # 349.23 Hz
     green_note = 70  # 466.16 Hz
+
+Click the link to continue reading > [Part 3: Class Definitions Breakdown 1 - GameLogic](https://github.com/nlading/simon/wiki/Part-3:-Class-Definitions-Breakdown-1)
