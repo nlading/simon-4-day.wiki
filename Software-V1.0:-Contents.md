@@ -4,6 +4,7 @@ Due to its length, the breakdown of Version 1.0 has been broken into multiple, m
 
 # Contents
 * Part 1: [Design Goals and GUI Design](https://github.com/nlading/simon/wiki/Softer-V1.0-Part-I:-Design-Goals-and-GUI-Design)
+* Part 2: [Variable Definitions Breakdown](https://github.com/nlading/simon/wiki/Part-2:-Variable-Definitions-Breakdown)
 
 
 # Breakdown
