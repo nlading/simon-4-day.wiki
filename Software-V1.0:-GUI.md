@@ -1,6 +1,8 @@
 Due to its length, the breakdown of Version 1.0 has been broken into multiple, more easily digestible pages. Please use the side bar or the links at the bottom of each page to navigate through this portion of the project.
-
 ---
+
+# Contents
+* Part 1: [Design Goals and GUI Design](https://github.com/nlading/simon/wiki/Softer-V1.0-Part-I:-Design-Goals-and-GUI-Design)
 
 # Design Goals
 
