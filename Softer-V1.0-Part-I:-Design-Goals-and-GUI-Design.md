@@ -80,4 +80,4 @@ The code for creating a scalable grid in pygame, and the tool used to arrange th
 
 ![Basic Grid](https://github.com/nlading/simon/blob/master/imgs/basicGrid.png)
 
-Click the link to continue reading> [Part 2: Variable Definitions Breakdown](https://github.com/nlading/simon/wiki/Part-2:-Variable-Definitions-Breakdown)
+Click the link to continue reading > [Part 2: Variable Definitions Breakdown](https://github.com/nlading/simon/wiki/Part-2:-Variable-Definitions-Breakdown)
