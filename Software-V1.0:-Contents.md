@@ -1,5 +1,9 @@
 Due to its length, the breakdown of Version 1.0 has been broken into multiple, more easily digestible pages. Please use the side bar, the table of contents below, or the links at the bottom of each page to navigate through this portion of the project.
 
+# Full Code
+
+This version was created using Python 3.7. The full code can be found here: [Version 1.0 Full Code](https://github.com/nlading/simon/blob/master/V1.py)
+
 ---
 
 # Contents
