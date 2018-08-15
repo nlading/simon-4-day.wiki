@@ -1,3 +1,5 @@
+# Part 1: Design Goals and GUI Design
+
 # Design Goals
 
 - [x]  Correct code issues 1 and 2 from V0.0
