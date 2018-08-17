@@ -10,3 +10,4 @@ This version was created using Python 3.7. The full code can be found here: [Ver
 * Part 1: [Design Goals and GUI Design](https://github.com/nlading/simon/wiki/Softer-V1.0-Part-I:-Design-Goals-and-GUI-Design)
 * Part 2: [Variable Definitions Breakdown](https://github.com/nlading/simon/wiki/Part-2:-Variable-Definitions-Breakdown)
 * Part 3: [Class Definitions Breakdown 1: GameLogic](https://github.com/nlading/simon/wiki/Part-3:-Class-Definitions-Breakdown-1)
+* Part 4: [Class Definitions Breakdown 2: RectButton](https://github.com/nlading/simon/wiki/Part-4:-Class-Definitions-Breakdown-2)
