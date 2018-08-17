@@ -11,3 +11,4 @@ This version was created using Python 3.7. The full code can be found here: [Ver
 * Part 2: [Variable Definitions Breakdown](https://github.com/nlading/simon/wiki/Part-2:-Variable-Definitions-Breakdown)
 * Part 3: [Class Definitions Breakdown 1: GameLogic](https://github.com/nlading/simon/wiki/Part-3:-Class-Definitions-Breakdown-1)
 * Part 4: [Class Definitions Breakdown 2: RectButton](https://github.com/nlading/simon/wiki/Part-4:-Class-Definitions-Breakdown-2)
+* Part 5: [Top-level Methods Breakdown](https://github.com/nlading/simon/wiki/Part-5:-Main-Loop)
