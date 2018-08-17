@@ -7,4 +7,5 @@
     * [Variable Definitions Breakdown](https://github.com/nlading/simon/wiki/Part-2:-Variable-Definitions-Breakdown)
     * [GameLogic Class Breakdown](https://github.com/nlading/simon/wiki/Part-3:-Class-Definitions-Breakdown-1)
     * [RectButton Class Breakdown](https://github.com/nlading/simon/wiki/Part-4:-Class-Definitions-Breakdown-2)
+    * [Top-level Methods Breakdown](https://github.com/nlading/simon/wiki/Part-5:-Main-Loop)
 * [Original 4-Day Challenge](https://github.com/nlading/simon/wiki/Original-4-Day-Challenge)
