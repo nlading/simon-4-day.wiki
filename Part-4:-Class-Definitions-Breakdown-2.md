@@ -113,3 +113,5 @@ The method `extinguish` performs a similar series of commands, but with the inte
     	self.state = False
 
 The remaining methods set_text, get_text, and get_state were not discussed in this text due to their simplicity. They have been commented in the raw code to sufficiently describe their behavior.
+
+Click the link to continue reading > https://github.com/nlading/simon/wiki/Part-5:-Main-Loop
