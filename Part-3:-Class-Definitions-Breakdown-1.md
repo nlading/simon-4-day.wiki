@@ -141,3 +141,5 @@ Finally, `check_high_score` is almost identical to the method in version 0.0. Th
     		openfile.close()
 
 The remaining methods `idle`, `round_over`, and `game_over` were not discussed in this text due to their simplicity. They have been commented in the raw code to sufficiently describe their behavior.
+
+Click the link to continue reading > [Part 4: Class Definitions Breakdown 2 - RectButton](https://github.com/nlading/simon/wiki/Part-4:-Class-Definitions-Breakdown-2)
