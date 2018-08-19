@@ -195,7 +195,10 @@ The case `WAITFORINPUT` processes a valid voltage measurement, received from `st
 **Note:** In the same way `SHOWSOL` requires two processes that must occur in the same order, at the same point of execution, `WAITFORINPUT` relies on `CHECKINPUT`. The two states were split during troubleshooting in an attempt to isolate the analog read issue and were not recombined before the challenge time limit had expired. 
 
 **Note 2:** The call here to `steady_state_detect` sets a measurement threshold of 3V. This is an artifact of troubleshooting the analog input and an attempt to ignite the green LED by intentionally probing the board's Vcc voltage, which was 5V supplied by USB. While the logic suggests that anything measured above `GREENMIN`, should power on the green LED, the blue LED was being ignited. This troubleshooting and the breakdown of `steady_state_detect` will be discussed further later on.
+    
+- Author's note: Just as I write this I realized that steady_state_detect does not perform conversion back from digital read values to voltage and so an integer of '3' does not actually represent 3V, but 3 out of 1024 digital levels which is something more like 14.6mV... The correct value should be 614.
 
+```
     case WAITFORINPUT:
           read_val = steady_state_detect(1, 3);
           if(REDMIN <= read_val <= REDMAX)
@@ -219,6 +222,7 @@ The case `WAITFORINPUT` processes a valid voltage measurement, received from `st
           digitalWrite(::user_selection, LOW);
           state = CHECKINPUT;
           break;
+```
 
 The state `CHECKINPUT` is used to verify the player's selection matches the action and sequence contained in `solution`.  The first if statement checks to see if the player ahs correctly guessed the entire sequence in `solution`. If so, the game flashes all LEDs twice to notify them the round is over, and they are correct. If the player has not guessed the entire `solution` but their most recent guess is a valid action and in the proper order, the second if-statement is processed. Here the user is not notified of anything and the game waits for their next input. In both these two first cases, the variable `user_selection` is set to -1 as a troubleshooting technique, since a negative number is an pin designation. Finally, if the player incorrectly guesses the next action in the sequence, `state` is changed to `GAMEOVER` and the game ends. 
 
@@ -252,3 +256,122 @@ The final two cases are `M_IDLE` and `GAMEOVER`. `IDLE` is simply a hold state t
         state = M_IDLE;
         error();
         break;
+
+## Helper Functions
+
+According tot he datasheet for the ATtiny85 chip, the analog to digital converter can handle up to 15 kilo-samples per second at maximum resolution. In other words, the chip can convert a measured voltage in as fast as 65 microseconds. Since human hands don't have as much precision, the function `steady_state_detect` was created to track incoming samples and define a "good read" on a more human-sensitive time scale. A "good read" has been defined as one that exists above the threshold value passed in `level_thresh` and within tolerance (`tol` / 100) of each other. A steady state is detected when  `good_read_thresh` number of good reads have been measured successively. According to the code snippet below, `good_read_thresh` is equal to 1000. At maximum resolution, the ATtiny85 would require roughly 65 milliseconds to detect a steady state. Once a steady state is detected, the most recent good read value is returned. 
+
+The variables used for this function are defined as follows:
+
+- `pin` is a passed in integer, defining the pin of the analog input.
+- `level_thresh` is an integer representing the digital voltage level the measured value should exceed to be considered a good read.
+- `steady` is a boolean flag that is set to `true` when a good read is registered.
+- `within_tol` is a boolean flag that retains the value of `check_tolerance`.
+- `tol` is an integer that represents the percent tolerance the set of samples must be within of each other.
+- `good_read_thresh` is the number of successive good read samples that must be read to end the sampling function.
+- `good_read_counter` is the number of successive good read samples that have been measured.
+- `last_read` retains the last sample read from the analog input.
+- `read_val` contains the current sample read from the analog input.
+
+**Note:** This code snippet shows the use of the function `steady_state_debug`. This function is intended for troubleshooting purposes only and should be removed or commented out when producing the final result.
+
+    int steady_state_detect(int pin, int level_thresh)
+    {
+      bool steady = false;
+      bool within_tol = false;
+      int tol = 1;  // 1% tolerance between samples
+      int good_read_thresh = 1000;    // 1000 good reads == steady
+      int good_read_counter = 0;
+      int last_read = 0;
+      int read_val = 0;
+    
+      while (good_read_counter < good_read_thresh)
+      {
+        last_read = read_val;
+        read_val = analogRead(pin);
+        within_tol = check_tolerance(read_val, last_read, tol);
+        if (last_read == 0 && read_val >= level_thresh) 
+        {
+          // Unique case where sampling has found its first value above threshold
+          last_read = read_val;
+          good_read_counter++;
+        } else if (last_read > 0 && read_val >= level_thresh && within_tol)
+        {
+          // Good read. Conforms with steady state behavior
+          last_read = read_val;
+          good_read_counter++; 
+        } else if (!within_tol || read_val >= level_thresh)
+        {
+          // Counts as a "bad read" because it does not display steady state behavior
+          last_read = read_val;
+          good_read_counter = 0;
+        } else if (!within_tol && read_val < level_thresh)
+        {
+          // Bad read. No conformity to steady state. Did not exceed threshold.
+          last_read = 0;
+          good_read_counter = 0;
+        }
+        steady_state_debug(good_read_counter);
+      }
+      return last_read;
+    }
+
+The final functions intended for the final product are `error`, `flash`, and `power_on`. These functions fulfill the requirements related to conveying information to the player. `error` pulses an LED and can be used to notify the user or developer that something has gone wrong and that the reset button must be pressed to restart the program. `flash` blinks all LEDs on and off a number of times specified by `num` with on and off times specified by `rate`. Finally `power_on` is intended to be called every time the Trinket cycles power or the reset button is pressed. It begins by turning all LEDs on for one second, then turns each one on and then off in order from LED1 to LED4, then repeats backwards from LED4 to LED1. The program than pauses for one second before continuing. 
+
+    void error()
+    {
+      float in, out;
+      
+      for (in = 0; in < 6.283; in = in + 0.001)
+      {
+        out = sin(in) * 127.5 + 127.5;
+        analogWrite(LED2,out);
+      }
+    }
+    
+    void flash(int num, int rate)
+    {
+      for (int i = 0; i < num; i++) {
+        digitalWrite(LED1, HIGH);
+        digitalWrite(LED2, HIGH);
+        digitalWrite(LED3, HIGH);
+        digitalWrite(LED4, HIGH);
+        delay(rate);
+        digitalWrite(LED1, LOW);
+        digitalWrite(LED2, LOW);
+        digitalWrite(LED3, LOW);
+        digitalWrite(LED4, LOW);
+        delay(rate);
+      }
+    }
+    
+    void power_on()
+    {
+      digitalWrite(LED1, HIGH);
+      digitalWrite(LED2, HIGH);
+      digitalWrite(LED3, HIGH);
+      digitalWrite(LED4, HIGH);
+      delay(1000);
+      digitalWrite(LED1, LOW);
+      digitalWrite(LED2, LOW);
+      digitalWrite(LED3, LOW);
+      digitalWrite(LED4, LOW);
+      delay(200);
+      for (int i = 0; i <= 4; i++)
+      {
+        if (i == 2) i++;
+        digitalWrite(i, HIGH);
+        delay(40);
+        digitalWrite(i, LOW);
+        delay(40);
+      }
+      for (int i = 4; i >= 0; i--)
+      {
+        if (i == 2) i--;
+        digitalWrite(i, HIGH);
+        delay(40);
+        digitalWrite(i, LOW);
+        delay(40);
+      }
+      delay(1000);
+    }
