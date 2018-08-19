@@ -1,0 +1,124 @@
+# Summary
+
+The third phase of development moves away from pure software and into a world that bridges hardware and software with the use of an Arduino Trinket produced by Adafruit. The primary of this third phase is to recreate the GUI from Software Version 1.0 using LEDs, and push buttons, while recreating the game logic in Arduino's version of C++ in conjunction with the Trinket. Within the initial parameters of the four-day challenge, this version of Simon was not completed due to a faulty Trinket that was not properly reporting analog voltages, and the fact that the last day of the challenge was Sunday so all the nearby electronics supply stores were closed and it took me until this writing to realize that there is a Micro-Center in my area. The attempts to troubleshoot the device are included in this writing. 
+
+# Hardware Overview
+
+The primary component of this digital hardware version is Adafruit's Arduino Trinket 3.3V. This device was chosen because it was left over from a previous project and had 5 general purpose input/output (GPIO) ports, which is sufficient to create a functional prototype of Simon. The Trinket has an Atmel ATtiny85 microcontroller with 5310 bytes of storage space available for software, meaning it is suited more for smaller projects in the scope of internet of things (IOT) prototyping and sensor reading, and not so much for full fledged games like Simon. This restriction is a blessing in disguise however, because it limits development to the core features of the game. 
+
+The initial budget for this project was $0. If available materials weren't sufficient to create any type of working prototype, a design detailing what must be done to complete the project would be sufficient. With the non-existent budget in mind, a bill of materials (BOM) was created to get a basic idea of what hardware may be necessary:
+
+## Pre-Planning BOM
+
+- [Arduino Trinket](https://learn.adafruit.com/introducing-trinket/introduction) 3V - At least 4 inputs, 5 if no reset button
+- 4-5 buttons
+- 4 LEDs, different color
+- Wire
+- Transistors to switch LEDs
+- Resistors to limit current to LEDs
+- USB A to Micro USB for programming the trinket
+- Battery: 4.3-16V
+- Speakers or headphones for audio output
+- Breadboard
+
+The table below displays the parts that were available at the beginning of the project. The only component missing from the pre-planning BOM is push-buttons. However, the buttons are necessary only as a human-machine interface, an since the Trinket has two analog input ports, the buttons were eschewed from the original design in favor of using a wire probe and a network of four voltage divider circuits that produce four unique voltages. These four voltages could then be mapped to each available LED using software. 
+
+The initial concept for the human-machine interface without buttons is a notecard, with four squares of different color, representing the different buttons, drawn on it. Holes would be made in the note card for the LEDs to sit above the card. The resistor network and the Trinket would sit, obscured, beneath the notecard. During further investigation of available resources it was found that Office Impressions brand paper clips make poor resistors. The paper clips could then be bended and twisted to create a button-like surface above the notecard, and inserted in the middle of each voltage divider to produce an easier target than the pin of a resistor or a hole of a breadboard for the player to reach with their wire probe. There are no further design documents for this interface due to the time consuming proof-of-concept development and troubleshooting that occurred when working with the Trinket's analog input pins. 
+
+| Description                   | Quantity | MFG Part Number    | Datasheet | Merchant Page/Octopart Link |
+|-------------------------------|----------|--------------------|-----------|-----------------------------|
+| Arduino Trinket 3V            | 1        | Adafruit 1500      |[ATtiny85](https://github.com/nlading/simon/blob/master/Datasheets/Atmel-2586-AVR-8-bit-Microcontroller-ATtiny25-ATtiny45-ATtiny85_Datasheet.pdf)|[Adafruit Store](https://www.adafruit.com/product/1500)|
+| Green LED                     | 5        | WP7083ZGD/G        |[Green LED Datasheet](https://github.com/nlading/simon/blob/master/Datasheets/WP7083ZGD-G-Kingbright.pdf)|[Octopart](https://octopart.com/wp7083zgd%2Fg-kingbright-12633736?r=sp&s=WoeTCKG_SDmy_SIjp9bFtw)|
+| Yellow LED                    | 5        | OVLBY4C7           |[Yellow LED Datasheet](https://github.com/nlading/simon/blob/master/Datasheets/OVLBB4C7.pdf)|[Digikey](https://www.digikey.com/product-detail/en/tt-electronics-optek-technology/OVLBY4C7/365-1176-ND/827112)|
+| Red LED                       | 5        | C566C-RFF-CV0W0BB2 |[Red LED Datasheet](https://github.com/nlading/simon/blob/master/Datasheets/C566C-RFF-RFE-GFF-GFE-BFF-BFE-AFF1241.pdf)|[Digikey](https://www.digikey.com/product-detail/en/cree-inc/C566C-RFF-CV0W0BB2/C566C-RFF-CV0W0BB2CT-ND/6138565)|
+| Blue LED                      | 5        | 151053BS04500      |[Blue LED Datasheet](https://github.com/nlading/simon/blob/master/Datasheets/151053BS04500.pdf)|[Digikey](https://www.digikey.com/product-detail/en/wurth-electronics-inc/151053BS04500/732-5019-ND/4490021)|
+| NPN Transistor                | 10       | PN2222ABU          |[NPN Datasheet](https://github.com/nlading/simon/blob/master/Datasheets/PN2222A.pdf)|[Digikey](https://www.digikey.com/product-detail/en/on-semiconductor/PN2222ABU/PN2222AFS-ND/6534)|
+| Headphones                    | 1        |                    |           |                             |
+| Breakdboard                   | 3        |                    |           |                             |
+| USB Cable (A to Micro)        | 1        |                    |           |                             |
+| Assorted wire                 |          |                    |           |                             |
+| Batteries                     |          |                    |           |                             |
+| Resistors (Various, unsorted) |          |                    |           |                             |
+
+With the available parts and an initial concept worked out, a basic, top-level schematic was created to display the connections of all components. In a typical design that includes LEDs, current-limiting resistors is necessary, even just for precaution. However, the Trinket's GPIO pins can source a maximum of 3.3V and 20mA which is within safe operating range of the LEDs. Also, as it is noted in the Parts Available table, the resistors available are unsorted, as they were pulled from previous projects. To sort through the resistors and test their resistances to find one for each LED would have unnecessarily required time that would have better been spent proving the hypothesis that the voltage probe human-machine interface was a successful idea. 
+
+The design calls for the Trinket's analog input pin to read one of four voltages in place of buttons. To do this, the Trinket has a 10-bit analog to digital converter (ADC) for use on its analog input pins. This means that it an represent its entire spectrum of measurable voltage as a number between 0 and 1024. The design calls for four buttons, requiring 4 separate voltages for the analog pin to measure. According to the datasheet of the ATtiny85, the maximum voltage the analog input pin can measure is Vcc. The board is being powered by a USB port, thus Vcc is 5V. However, the Trinket's regulated voltage output pin outputs a maximum of 3.3V, with a 10-bit digital value of 675.84, or 675. Equally sized voltage ranges the analog input could accept then would be 168 points wide, or 820mV for each button. Finally, the 10-bit resolution means each unit of measurement is roughly 4.88mV, meaning any two voltages must be at least 4.88mV apart to be represented as different. All this results in the following expected voltage ranges each button may be allowed to have:
+
+- 0V-820mV
+- 825mV-1.64V
+- 1.645V-2.46V
+- 2.465V-3.3V
+
+An alternative design could permit one button to carry a potential equal to ground (0V), and another button to be the full 3.3V output from the Trinket. This design would require only two voltages dividers with ranges that could be much wider and accommodate a larger margin for error.
+
+# Software
+
+## Full Code
+
+This version was created using Arduino's version of C++. The full code can be found here: 
+
+## Design
+
+Arduinos are created to be accessible as a first step into C++. Built into the Arduino programming IDE are many common commands and functions such as `pinMode()` and `displayWrite()`. These commands are called in the existing sketch but will not be elaborated upon because it is out of scope of this writing. 
+
+The design for the Trinket software begins with a list of design goals similar to the milestones in software version 0.0:
+
+- [x]  Notify the player that the game has powered on
+- [x]  Create an ever increasing series of actions for a player to repeat and retain that series from round to round
+- [x]  Display a series of buttons to press by lighting up LEDs with the same color as the button
+- [ ]  Allow player to 'press a button' and register which button was pressed
+- [x]  Inform the user when it is their turn
+- [x]  Inform the user when they have lost
+- [ ]  Present the score to the user
+  - While the Trinket does contain 512 bytes of EEPROM allowing for high scores to be retained from game to game, the retaining of these scores is not included in the initial design as it adds additional complexity to the program.
+
+The flow of this software follows closely to that of Software Version 0.0, excluding the player prompt and the high score managing. Because of these similarities, it will not be repeated here. 
+
+## Breakdown
+
+Similar to the initialization of Software Version 1.0, this version begins with several definitions of global variables. This code snippet is split into three sub-sections: Pin mapping, Analog Range Mapping, and Global Variable Definitions. 
+
+The top-most section defines which pins will be used and what they will be used for. The pin numbers are printed on the Trinket's silkscreen and the definitions for the LEDs align with those labels. The pin number for `BUTTON` is set to 1 because it is used as an analog input. Despite being attached to GPIO pin #2, the pin will be used as Analog Pin #1 and the definitions built into the Arduino compiler require the proper naming convention depending on the use of the pin. 
+
+The second section defines several variables referring to analog read ranges. The values represented here are not verified as functioning due to the inconsistent readings from the analog pin. Each range is defined in integer pairs of minimum and maximum voltage. When the player takes their turn and selects a button by pressing their voltage probe to one of the "buttons", the program can compare its reading to these ranges and determine which color was selected, more on that later.
+
+The third and final section contains initialization of status and tracking variables:
+
+- `DISPTIME` is the length of time in milliseconds each light should be illuminated.
+- `state_enum` defines the states used in a switch statement that controls the game logic.
+- `state` is the current state the program is operating in.
+- `randNum` allocates space for a random number container that can be used throughout the program.
+- `score` is represents the player's current score.
+- `sol_length` tracks the number of game values in the array `solution`.
+- `solution` is an array, allocated to a size of 100 integers, that will contain the solution actions.
+- `check_index` is used to point to the location within the `solution` array the player is guessing or the game is displaying.
+- `user_selection` is the user's current button choice to be compared to an action within `solution` at point `check_index`.
+
+    // Map LEDs to integers the game can choose randomly
+    int LED1 = 0;
+    int LED2 = 1;
+    int LED3 = 3;
+    int LED4 = 4;
+    int BUTTON = 1;
+    
+    // Analog Range Mapping
+    int REDMIN = 50;
+    int REDMAX = 150;
+    int YELLOWMIN = 162;
+    int YELLOWMAX = 462;
+    int BLUEMIN = 475;
+    int BLUEMAX = 775;
+    int GREENMIN = 787;
+    int GREENMAX = 1024;
+    
+    // Global Variables
+    int DISPTIME = 350;
+    enum State_enum {INIT, SHOWSOL, M_IDLE, CHECKINPUT, GAMEOVER, WAITFORINPUT};
+    uint8_t state = INIT;
+    int randNum;
+    
+    int score = 0;
+    int sol_length = 0;
+    int solution[100];
+    int check_index = 0;  
+    int user_selection;
