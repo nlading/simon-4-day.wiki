@@ -2,6 +2,8 @@
 
 The third phase of development moves away from pure software and into a world that bridges hardware and software with the use of an Arduino Trinket produced by Adafruit. The primary of this third phase is to recreate the GUI from Software Version 1.0 using LEDs, and push buttons, while recreating the game logic in Arduino's version of C++ in conjunction with the Trinket. Within the initial parameters of the four-day challenge, this version of Simon was not completed due to a faulty Trinket that was not properly reporting analog voltages, and the fact that the last day of the challenge was Sunday so all the nearby electronics supply stores were closed and it took me until this writing to realize that there is a Micro-Center in my area. The attempts to troubleshoot the device are included in this writing. 
 
+Since this portion of the project is incomplete and non-functioning, there will be no review section or discussion of issues at the end of this write-up. Once the version is complete, these sections will be created. Instead of these discussions, notes will be written (when applicable) to each sub-section display issues, thoughts, observations, or last-minute design changes. 
+
 # Hardware Overview
 
 The primary component of this digital hardware version is Adafruit's Arduino Trinket 3.3V. This device was chosen because it was left over from a previous project and had 5 general purpose input/output (GPIO) ports, which is sufficient to create a functional prototype of Simon. The Trinket has an Atmel ATtiny85 microcontroller with 5310 bytes of storage space available for software, meaning it is suited more for smaller projects in the scope of internet of things (IOT) prototyping and sensor reading, and not so much for full fledged games like Simon. This restriction is a blessing in disguise however, because it limits development to the core features of the game. 
@@ -318,6 +320,19 @@ The variables used for this function are defined as follows:
       return last_read;
     }
 
+The helper function `check_tolerance` is used to compare one value to another, and to check if they exist within a specified tolerance of each other. It does this by calculating the 'ceiling' and 'floor' of one value and checking if the other value lies within those calculated parameters. 
+
+    bool check_tolerance(int check, int compare, int percent)
+    {
+      float tol_ceiling = compare + compare * (percent/100);
+      float tol_floor = compare - compare * (percent/100);
+      if (tol_floor <= check <= tol_ceiling)
+      {
+        return true; 
+      }
+      return false;
+    }
+
 The final functions intended for the final product are `error`, `flash`, and `power_on`. These functions fulfill the requirements related to conveying information to the player. `error` pulses an LED and can be used to notify the user or developer that something has gone wrong and that the reset button must be pressed to restart the program. `flash` blinks all LEDs on and off a number of times specified by `num` with on and off times specified by `rate`. Finally `power_on` is intended to be called every time the Trinket cycles power or the reset button is pressed. It begins by turning all LEDs on for one second, then turns each one on and then off in order from LED1 to LED4, then repeats backwards from LED4 to LED1. The program than pauses for one second before continuing. 
 
     void error()
@@ -376,4 +391,94 @@ The final functions intended for the final product are `error`, `flash`, and `po
         delay(40);
       }
       delay(1000);
+    }
+
+## Troubleshooting
+
+Development on this part of the project became difficult when the Trinket appeared to measure voltage values incorrectly. I tried to set up a method that used the LEDs in a manner similar to a VU meter, where a low measured voltage would ignite LED1, and a high measured voltage would ignite LED4 with the spectrum in between. I then modified the measurement thresholds to try to manipulate an expected result. In almost all cases, I found that a voltage reading of zero would reliably ignite LED1 where a non-zero voltage would almost always ignite LED2. However, in almost all cases, LED2 would ignite for any non-zero measurement, even if I made the range of voltages it could be only one unit (~4.88mV) wide. I could not reliably ignite LED3 or LED4 even when I adjusted the measurement scale to produce such a result. For example, I ran a test where LED2 ignited when set between 168 and 336. Knowing that that scale would cause LED2 to turn on, I then shrunk the scale for all LEDs in a way that the ranges were then:
+
+- LED1: 0-166
+- LED2: 167 (Note: the voltage must be within ~4.88mV since I only allotted this one digital value to it. Also, this unit is now in the range of voltages that was previously assigned to LED1 so if LED2 turns on with this set of ranges, LED1 should have been on previously)
+- LED3: 168-336
+- LED4: >337
+
+Even with this test, the result of LED1 turns on when the probe is tied to ground, and LED2 turns on when measuring 3.3V and 5V! I was unable to continue development until I knew I had proper ranges established for the analog input and due to this inconsistency, I wasn't able to get a range specified before the 4-day challenge ended. 
+
+**Note:** As of this writing I realized it may have been possible to design the system with all digital inputs as bidirectional, changing their assignment from input to output depending on the state of the round, and by having the player use a probe connected to the 3.3V regulated output to create a connection with the anodes of the LEDs I could make the system work where digital pins would register an input and the LED would turn on at the same time (theoretically).
+
+    // Contained within the HWV1.0 sketch to be used 
+    void steady_state_debug(int count)
+    {
+     int ceiling = 1000;
+     if (count / ceiling < 0.1 * ceiling)
+     {
+      digitalWrite(0, LOW);
+      digitalWrite(1, LOW);
+      digitalWrite(3, LOW);
+      digitalWrite(4, LOW);
+     } else if (count / ceiling >= 0.25 * ceiling)
+     {
+      digitalWrite(0, HIGH); 
+     } else if (count / ceiling >= 0.5 * ceiling)
+     {
+      digitalWrite(1, HIGH); 
+     } else if (count / ceiling >= 0.75 * ceiling)
+     {
+      digitalWrite(3, HIGH);
+     } else if (count / ceiling >= 0.95 * ceiling)
+     {
+      digitalWrite(4, HIGH);
+     }
+    }
+    
+    // A new sketch, independent from the HWV1.0
+    // Map LEDs to integers the game can choose randomly
+    int LED1 = 0;
+    int LED2 = 1;
+    int LED3 = 3;
+    int LED4 = 4;
+    int BUTTON = 1;
+    int SCALE = 4;
+    
+    int read_val;
+    
+    void setup() {
+      pinMode(LED1, OUTPUT);
+      pinMode(LED2, OUTPUT);
+      pinMode(LED3, OUTPUT);
+      pinMode(LED4, OUTPUT);
+    }
+    
+    void loop() {
+      read_val = analogRead(BUTTON);
+      if (read_val < 165)
+      {
+        flash(1, 250);
+      } else if (165 <= read_val < 330)
+      {
+        flash(2, 250);
+      } else if (330 <= read_val < 495)
+      {
+        flash(3, 250);
+      } else if (495 <= read_val)
+      {
+        flash(4, 250);
+      }
+      delay(2000);
+    }
+    
+    void flash(int num, int rate)
+    {
+      for (int i = 0; i < num; i++) {
+        digitalWrite(LED1, HIGH);
+        digitalWrite(LED2, HIGH);
+        digitalWrite(LED3, HIGH);
+        digitalWrite(LED4, HIGH);
+        delay(rate);
+        digitalWrite(LED1, LOW);
+        digitalWrite(LED2, LOW);
+        digitalWrite(LED3, LOW);
+        digitalWrite(LED4, LOW);
+        delay(rate);
+      }
     }
