@@ -124,3 +124,129 @@ The third and final section contains initialization of status and tracking varia
     int check_index = 0;  
     int user_selection;
 ```
+
+As is the case with every Arduino sketch, the program opens with the `setup` and `loop` functions. In `setup` the four LED pins are designated as outputs and the `BUTTON` (or current probe) is defined as an input. Once initialized, the function `power_on` is called to blink the LEDs and notify the user that the program has started running. The function `loop` in Arduino code is essentially a while loop that loops indefinitely. In this specific sketch, the `loop` function only calls `run_game`. The choice to move the processes in `run_game` to was made to allow for the possibility of adding additional functions that would run separate from `run_game` in the future. 
+
+    void setup() {
+      pinMode(LED1, OUTPUT);
+      pinMode(LED2, OUTPUT);
+      pinMode(LED3, OUTPUT);
+      pinMode(LED4, OUTPUT);
+      pinMode(BUTTON, INPUT);
+      power_on();
+    }
+    
+    void loop() 
+    {
+      run_game();
+    }
+
+The function `run_dame` contains the main logic of the game. The primary structure of the function is a switch statement that mimics the functionality of a state machine and chooses which function to perform by following the enum value contained in `state`. The states of the machine were defined earlier in `State_enum`. Before the state machine begins, the variable `read_val` is initiated to zero. `read_val` will contain the converted voltage value measured by the analog input. Due to the length of `run_game`, its breakdown will be broken into code snippets for each case represented in the switch statement. Recall that the program begins with `state` equal to `INIT`.
+
+    void run_game()
+    {
+      int read_val = 0;
+      switch(state)
+      {
+    		...
+    	}
+    }
+
+The `INIT` case prepares the game to run. It ensures all state and tracking variables are set to their base values. The line `memset(::solution, -1, sizeof(::solution));` resets the array in `solution` to an array of size 100, and sets the value of each place in the array with the value -1. A negative number was used because the values that are added to `solution` are pin values, as defined at the very beginning of the sketch and a negative number cannot be mistaken for a pin. Once the re-initialization is complete, `state` is changed to `SHOWSOL`.
+
+    case INIT:
+        ::score = 0;
+        ::sol_length = 0;
+        memset(::solution, -1, sizeof(::solution));
+        ::check_index = 0;
+        state = SHOWSOL;
+        break;
+
+The state `SHOWSOL` processes the addition of new actions to `solution` as well as the presentation of the actions in `solution` to the player.  Each time the solution is displayed to the user, a new action must be appended to `solution`. Since both of these actions must occur every round and in the same sequence, the two processes were grouped into one state. To add a new action to `solution`, the game chooses a random number from 0-4 which represents a pin that an LED is connected to.  If the random number is 2, a new random number is generated over and over until a number other than 2 is generated. This is necessary since there is no LED connected to pin 2 and if the game were allowed to use 2 as a possible action, there would be no LED to notify the user of the choice. Once an acceptable number is chosen, the line `::solution[::sol_length] = randNum;` adds the pin number to the `solution` array in a manner similar to appending to a list in Python, and `sol_length` is incremented. After the addition of a new action, the sequence of actions in `solution` is presented to the user, just as it was in Software Version 1.0. When the presentation ends, `check_index` is set to 0 in preparation for tacking the player's input and `state` is changed to `WAITFORINPUT`.
+
+    case SHOWSOL:
+    		// Choose a new action and add it to solution
+        randNum = random(0, 5);
+        if(randNum == 2) 
+        {
+          while(randNum == 2)
+          {
+            randNum = random(0, 5);
+          }
+        }
+        ::solution[::sol_length] = randNum;
+        ::sol_length++;
+    		// Present the solution to the player
+        while(::check_index != ::sol_length)
+        {
+          digitalWrite(::solution[::check_index], HIGH);
+          delay(DISPTIME);
+          digitalWrite(::solution[::check_index], LOW);
+          delay(150);
+          ::check_index++;
+        }
+    		// Reset trackers to prepare for the player's turn
+        ::check_index = 0;
+        state = WAITFORINPUT;
+        break;
+
+The case `WAITFORINPUT` processes a valid voltage measurement, received from `steady_state_detect`, by comparing it to the digital voltage ranges defined at the beginning of the sketch. Once the range the input exists within is determined, that LED is ignited, verifying to the player of their selection. `state` is then changed to `CHECKINPUT` to verify a correct selection. The analog input value ranges were defined in such a way that any value measured between `REDMIN` and `GREENMIN` should produce a valid input. Thus, an `error` function was created to notify that the read value did not exist within the defined parameters. 
+
+**Note:** In the same way `SHOWSOL` requires two processes that must occur in the same order, at the same point of execution, `WAITFORINPUT` relies on `CHECKINPUT`. The two states were split during troubleshooting in an attempt to isolate the analog read issue and were not recombined before the challenge time limit had expired. 
+
+    case WAITFORINPUT:
+          read_val = steady_state_detect(1, 3);
+          if(REDMIN <= read_val <= REDMAX)
+          {
+            ::user_selection = LED1;
+          } else if(YELLOWMIN <= read_val <= YELLOWMAX)
+          {
+            ::user_selection = LED2;
+          } else if(BLUEMIN <= read_val <= BLUEMAX)
+          {
+            ::user_selection = LED3;
+          } else if(GREENMIN <= read_val)
+          {
+            ::user_selection = LED4;
+          } else if(read_val < REDMIN)
+          {
+            error(); 
+          }
+          digitalWrite(::user_selection, HIGH);
+          delay(DISPTIME);
+          digitalWrite(::user_selection, LOW);
+          state = CHECKINPUT;
+          break;
+
+The state `CHECKINPUT` is used to verify the player's selection matches the action and sequence contained in `solution`.  The first if statement checks to see if the player ahs correctly guessed the entire sequence in `solution`. If so, the game flashes all LEDs twice to notify them the round is over, and they are correct. If the player has not guessed the entire `solution` but their most recent guess is a valid action and in the proper order, the second if-statement is processed. Here the user is not notified of anything and the game waits for their next input. In both these two first cases, the variable `user_selection` is set to -1 as a troubleshooting technique, since a negative number is an pin designation. Finally, if the player incorrectly guesses the next action in the sequence, `state` is changed to `GAMEOVER` and the game ends. 
+
+    case CHECKINPUT:
+          if (user_selection == solution[check_index] && check_index == sol_length)
+          {
+    				// Player has correctly guessed the entire sequence, exit player's turn
+            flash(2, 100);
+            ::user_selection = -1;
+            state = SHOWSOL;
+          } else if (user_selection == solution[check_index] && check_index != sol_length)
+          {
+    				// Player has correctly guessed the next action in solution, but has not yet guessed the full sequence
+            ::user_selection = -1;
+            state = WAITFORINPUT;
+            check_index++;
+          } else if (user_selection != solution[check_index])
+          {
+    				// Player incorrectly guessed an action. Game over.
+            state = GAMEOVER;
+          }
+          break;
+
+The final two cases are `M_IDLE` and `GAMEOVER`. `IDLE` is simply a hold state that the program will not leave until the game is reset. This is to mimic the functionality of a 'NEW GAME' button found on the original Simon game and in Software Version 1.0. The name `M_IDLE` was chosen over `IDLE` because "idle" is already used as an internal name, variable, or command built into the language. The program can only reach `M_IDLE` through `GAMEOVER`. The `GAMEOVER` state doesn't handle a significant amount of processing or re-initializing because the design does not call for it to begin a new game. Instead, when this state is reached, the function `flash` is called to flash the LEDs 30 times to notify the player of the end of the game. Currently, the code also jumps straight to `error`. This line is an artifact of troubleshooting as a secondary message that the game has ended. Since the Trinket does not have console output functionality, creative solutions to get the board to communicate different events needed to be devised. 
+
+    case M_IDLE:
+        break;
+    
+    case GAMEOVER:
+        flash(30, 40);
+        state = M_IDLE;
+        error();
+        break;
