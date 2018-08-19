@@ -194,6 +194,8 @@ The case `WAITFORINPUT` processes a valid voltage measurement, received from `st
 
 **Note:** In the same way `SHOWSOL` requires two processes that must occur in the same order, at the same point of execution, `WAITFORINPUT` relies on `CHECKINPUT`. The two states were split during troubleshooting in an attempt to isolate the analog read issue and were not recombined before the challenge time limit had expired. 
 
+**Note 2:** The call here to `steady_state_detect` sets a measurement threshold of 3V. This is an artifact of troubleshooting the analog input and an attempt to ignite the green LED by intentionally probing the board's Vcc voltage, which was 5V supplied by USB. While the logic suggests that anything measured above `GREENMIN`, should power on the green LED, the blue LED was being ignited. This troubleshooting and the breakdown of `steady_state_detect` will be discussed further later on.
+
     case WAITFORINPUT:
           read_val = steady_state_detect(1, 3);
           if(REDMIN <= read_val <= REDMAX)
