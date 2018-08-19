@@ -94,6 +94,7 @@ The third and final section contains initialization of status and tracking varia
 - `check_index` is used to point to the location within the `solution` array the player is guessing or the game is displaying.
 - `user_selection` is the user's current button choice to be compared to an action within `solution` at point `check_index`.
 
+```
     // Map LEDs to integers the game can choose randomly
     int LED1 = 0;
     int LED2 = 1;
@@ -122,3 +123,4 @@ The third and final section contains initialization of status and tracking varia
     int solution[100];
     int check_index = 0;  
     int user_selection;
+```
