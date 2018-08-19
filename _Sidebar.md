@@ -9,4 +9,5 @@
     * [RectButton Class Breakdown](https://github.com/nlading/simon/wiki/Part-4:-Class-Definitions-Breakdown-2)
     * [Top-level Methods Breakdown](https://github.com/nlading/simon/wiki/Part-5:-Main-Loop)
     * [Version Conclusion](https://github.com/nlading/simon/wiki/Part-6:-Version-Conclusion)
+4. [Hardware Version 1.0: Minimum Viable Product](https://github.com/nlading/simon/wiki/Hardware-Version-1.0:-Minimum-Viable-Product)
 * [Original 4-Day Challenge](https://github.com/nlading/simon/wiki/Original-4-Day-Challenge)
