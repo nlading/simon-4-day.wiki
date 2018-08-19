@@ -44,12 +44,12 @@ With the available parts and an initial concept worked out, a basic, top-level s
 
 The design calls for the Trinket's analog input pin to read one of four voltages in place of buttons. To do this, the Trinket has a 10-bit analog to digital converter (ADC) for use on its analog input pins. This means that it an represent its entire spectrum of measurable voltage as a number between 0 and 1024. The design calls for four buttons, requiring 4 separate voltages for the analog pin to measure. According to the datasheet of the ATtiny85, the maximum voltage the analog input pin can measure is Vcc. The board is being powered by a USB port, thus Vcc is 5V. However, the Trinket's regulated voltage output pin outputs a maximum of 3.3V, with a 10-bit digital value of 675.84, or 675. Equally sized voltage ranges the analog input could accept then would be 168 points wide, or 820mV for each button. Finally, the 10-bit resolution means each unit of measurement is roughly 4.88mV, meaning any two voltages must be at least 4.88mV apart to be represented as different. All this results in the following expected voltage ranges each button may be allowed to have:
 
-- 0V-820mV
+- 150V-820mV
 - 825mV-1.64V
 - 1.645V-2.46V
 - 2.465V-3.3V
 
-An alternative design could permit one button to carry a potential equal to ground (0V), and another button to be the full 3.3V output from the Trinket. This design would require only two voltages dividers with ranges that could be much wider and accommodate a larger margin for error.
+The choice to place the lower end of the first range at 150mV instead of 0V is because the floating pin produced a voltage measurement of ~0.115V.
 
 # Software
 
