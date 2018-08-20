@@ -9,4 +9,4 @@ As you'll be able to see within this project, my planned milestones show that th
 3. A digital/analog hybrid version using an Adafruit Triket microcontroller and simple analog circuit elements with the intent of producing a "minimum viable product"
 4. Preliminary designs for a pure analog model
 
-The fourth is admittedly a lofty goal, and would have been unattainable to implement outside of the theoretical due to budget constraints and the challenge of scaling a network of 2-bit memory circuits, and thus wasn't completed within the original four days. However, I intend to pursue it in the future for additional research and practice purposes. 
+The fourth is admittedly a lofty goal, and would have been unattainable to implement outside of the theoretical realm due to budget constraints and the challenge of scaling a network of 2-bit memory circuits, and thus wasn't completed within the original four days. However, I intend to pursue it in the future for additional research and practice purposes. 
